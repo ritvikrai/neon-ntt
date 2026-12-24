@@ -42,9 +42,9 @@
 double keygen_time = 0, sign_time = 0, verify_time = 0;
 double keygen_time_avg = 0, sign_time_avg = 0, verify_time_avg = 0;
 
-static int test_sign(void)
+static int test_sign(unsigned int iteration)
 {
-    size_t i, j;
+    size_t j;
     int ret;
     size_t mlen = 0, smlen = 0, siglen = 0;
     uint8_t b;
@@ -81,7 +81,7 @@ static int test_sign(void)
     ret = crypto_sign_open(m2, &mlen, sm, smlen, ctx, CTXLEN, pk); //verify signed message
 
     if(ret) {
-    printf("Verification failed at iteration %zu\n", i);
+    printf("Verification failed at iteration %u\n", iteration);
     printf("siglen = %zu, smlen = %zu, mlen = %zu\n", siglen, smlen, mlen);
     printf("sig = ");
     for (size_t k = 0; k < siglen; ++k) {
@@ -160,7 +160,7 @@ int main(void)
   int r;
 
   for(i=0;i<NTESTS;i++) {
-    r  = test_sign();
+    r  = test_sign(i);
     r |= test_wrong_pk();
     if(r)
       return 1;
